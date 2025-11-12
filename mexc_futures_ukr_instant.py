@@ -34,7 +34,18 @@ state = {
     'pinned': {},         # {symbol: message_id}
     'daily_trades': []    # логи угод
 }
-
+def main():
+    print("MEXC Ф'ючерс Копітрейд — МИТТЄВИЙ СИГНАЛ (0 сек)")
+    
+    # ТЕСТОВЕ ПОВІДОМЛЕННЯ
+    try:
+        bot.send_message(chat_id=CHAT_ID, text="БОТ ЗАПУЩЕНИЙ! Чекаю угод на MEXC Ф’ючерсах...")
+        print("Тестове повідомлення надіслано!")
+    except Exception as e:
+        print(f"ПОМИЛКА ТЕСТУ: {e}")
+    
+    load_state()
+    
 def load_state():
     global state
     if os.path.exists(STATE_FILE):
@@ -305,4 +316,5 @@ PNL: {pnl:+.4f}$ ({pnl_percent:+.2f}%)
             time.sleep(10)
 
 if __name__ == '__main__':
+
     main()
