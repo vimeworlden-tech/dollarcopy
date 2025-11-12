@@ -1,0 +1,4 @@
+.env
+state.json
+daily_log.json
+__pycache__
